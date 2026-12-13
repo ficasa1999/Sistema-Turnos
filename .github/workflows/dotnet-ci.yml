@@ -1,0 +1,36 @@
+name: CI - Proyecto C# (.NET)
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código fuente (Checkout)
+        uses: actions/checkout@v4
+
+      - name: Configurar SDK de .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restaurar dependencias NuGet
+        run: dotnet restore tests/UniTurnos.Tests/UniTurnos.Tests.csproj
+
+      - name: Compilar solución en modo Release
+        run: dotnet build tests/UniTurnos.Tests/UniTurnos.Tests.csproj --no-restore --configuration Release
+
+      - name: Ejecutar pruebas automatizadas
+        run: dotnet test tests/UniTurnos.Tests/UniTurnos.Tests.csproj --no-build --configuration Release --verbosity normal --logger "trx;LogFileName=test-results.trx" --results-directory ./TestResults
+
+      - name: Publicar resultados de pruebas como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-pruebas-dotnet
+          path: ./TestResults/test-results.trx
