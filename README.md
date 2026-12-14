@@ -27,5 +27,8 @@ El sistema se encuentra estructurado bajo una arquitectura modular y desacoplada
 * **Comunicación:** La interacción entre ambas capas se realiza mediante peticiones y respuestas HTTP estructuradas (siguiendo principios de API REST o servicios internos), permitiendo un flujo de datos sincronizado, seguro y eficiente para el funcionamiento del proyecto.
 
 ## Cómo ejecutar
+
+## Gestión de Configuración
+El desarrollo del sistema sigue GitHub Flow con ramas protegidas, Pull Requests y versionado semántico.
 1. Abrir el proyecto en Visual Studio.
 2. Compilar y ejecutar el archivo principal (Program.cs).
